@@ -66,18 +66,45 @@ export default function HomePage() {
   }, [data, q, sort]);
 
   if (isLoading) {
-    return <h2>Loading...</h2>;
+    return (
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="bg-surface border border-border rounded-lg p-8 text-center">
+          <h2 className="text-base font-medium text-ink">Memuat katalog film...</h2>
+        </div>
+      </section>
+    );
   }
 
   if (isError) {
-    return <p>Error: {error.message}</p>;
+    return (
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div
+          role="alert"
+          className="bg-surface border border-border rounded-lg p-6 text-sm text-ink"
+        >
+          <p className="font-medium">Gagal memuat data film</p>
+          <p className="text-muted mt-1">{error.message}</p>
+        </div>
+      </section>
+    );
   }
+
   return (
-    <section>
-      <div>
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+          Katalog Film Studio Ghibli
+        </h1>
+        <p className="text-sm sm:text-base text-muted mt-1.5 max-w-prose">
+          Jelajahi arsip film animasi Studio Ghibli berdasarkan judul, sutradara, tahun rilis, dan skor ulasan.
+        </p>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 bg-surface border border-border rounded-lg p-4 mb-8 transition-colors duration-150">
         <SearchBar value={q} onChange={handleSearchChange} />
         <SortSelect value={sort} onChange={handleSortChange} />
       </div>
+
       <FilmList films={processedFilms} />
     </section>
   );
