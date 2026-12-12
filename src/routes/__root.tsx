@@ -12,12 +12,12 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col bg-canvas text-ink transition-colors duration-150">
       <header>
         <Navbar />
       </header>
 
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
 

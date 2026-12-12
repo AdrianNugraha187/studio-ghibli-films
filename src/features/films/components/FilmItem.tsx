@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { FilmCardData } from "../types/film";
+import WatchlistButton from "./WatchlistButton";
 
 interface FilmItemProps {
   film: FilmCardData;
@@ -9,7 +10,10 @@ export default function FilmItem({ film }: FilmItemProps) {
   const displayTitle = film.title || film.original_title;
 
   return (
-    <article className="h-full">
+    <article className="h-full relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors">
+      <div className="absolute top-2 right-2 z-10">
+        <WatchlistButton film={film} />
+      </div>
       <Link
         to="/films/$filmId"
         params={{ filmId: film.id }}

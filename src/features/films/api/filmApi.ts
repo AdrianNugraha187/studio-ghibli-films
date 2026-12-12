@@ -2,7 +2,7 @@ import type { Film, FilmCardData } from "../types/film";
 
 const BASE_URL = "https://ghibliapi.vercel.app";
 
-function toFilmCardData(item: Film): FilmCardData {
+export function toFilmCardData(item: Film): FilmCardData {
   return {
     id: item.id,
     title: item.title,

@@ -25,3 +25,15 @@ export type FilmCardData = Pick<
   | "running_time"
   | "rt_score"
 >;
+
+export interface FilmState {
+  films: FilmCardData[];
+}
+
+export interface FilmActions {
+  toggleWatchlist: (film: FilmCardData) => void;
+  isInWatchlist: (id: string) => boolean;
+  clearWatchlist: () => void;
+}
+
+export type FilmStore = FilmState & FilmActions;
